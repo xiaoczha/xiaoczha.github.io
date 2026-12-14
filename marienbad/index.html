@@ -1,31 +1,31 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Project Marienbad：以架构、流程与证据理清 AI 事务。"><title>Project Marienbad · 项目认知地图</title><link rel="stylesheet" href="style.css"></head>
-<body><a class="skip" href="#content">跳到项目图谱</a>
-<aside class="sidebar">
-  <a class="brand" href="#all">PROJECT MARIENBAD</a>
-  <label class="search-label" for="search">搜索项目或组件</label>
-  <input id="search" type="search" placeholder="名称、目标、组件…" autocomplete="off">
-  <nav class="main-nav" aria-label="视图">
-    <a href="#all" id="all-link">项目索引 <span id="total"></span></a>
-    <a href="#relations" id="relations-link">跨项目关系 <span id="relation-count"></span></a>
-  </nav>
-  <details id="index-panel">
-    <summary>项目索引 <span id="match-count"></span></summary>
-    <label class="grouping">索引分组 <select id="grouping"><option value="group">按领域</option><option value="stage">按状态</option></select></label>
-    <nav id="project-nav" aria-label="项目索引"></nav>
-  </details>
-  <div class="sidebar-bottom"><span id="edition-label">工作版</span><br></div>
-</aside>
-<main id="content">
-  <header class="topbar"><h1>项目图谱</h1></header>
-  <section class="toolbar" aria-label="图谱筛选">
-    <label>领域 <select id="group-filter"></select></label>
-    <label>状态 <select id="stage-filter"></select></label>
-    <button id="reset-filters" type="button" hidden>清除筛选</button>
-  </section>
-  <div id="atlas"></div>
-  <p id="empty" hidden>当前筛选没有匹配结果。</p>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="在一张图里浏览项目关系，沿实际流程查看组件、验证缺口与资料。">
+<title>Marienbad V3 · 进度总览</title>
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<header><div class="wrap top">
+ <a class="brand" href="#home"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 26V7l13 11L29 7v19M3 16l13 11 13-11M10 6l6 5 6-5" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/></svg>Marienbad</a>
+ <nav aria-label="主导航"><a data-private href="#home">进度总览</a><a href="#all">项目地图</a><a href="#list">项目清单</a><a href="#relations">关系索引</a><a data-private href="#resources">资源索引</a></nav>
+ <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" aria-label="搜索项目或组件" type="search" placeholder="搜索项目、组件或资源" autocomplete="off"><kbd>/</kbd></label>
+</div></header>
+<main class="wrap" id="content" tabindex="-1">
+ <section id="heading">
+  <div><h1 id="title">项目全景</h1><div id="stats" aria-live="polite"></div></div>
+  <div class="filters"><a href="./legacy/" style="color:#4157c6;font-size:13px;margin-right:8px">原完整 Dashboard ↗</a>
+   <select id="group-filter" aria-label="领域"></select>
+   <select id="stage-filter" aria-label="状态"></select>
+   <select id="grouping" aria-label="清单分组" hidden><option value="group">按领域分组</option><option value="stage">按状态分组</option></select>
+   <button id="reset-filters" hidden>重置</button>
+  </div>
+ </section>
+ <div id="atlas"></div>
+ <footer><span id="edition-label"></span>
+ </footer>
 </main>
-<dialog id="detail-dialog"><div class="dialog-head"><span id="detail-kind"></span><button data-close="detail-dialog" aria-label="关闭详情">×</button></div><h2 id="detail-title"></h2><p id="detail-text"></p><div id="detail-connections"></div><div id="detail-source"></div></dialog>
 
-<div id="toast" role="status" aria-live="polite"></div><script src="data.js"></script><script src="app.js"></script></body></html>
+<div id="toast" role="status" aria-live="polite"></div><script src="data.js?v=3"></script><script src="app.js?v=3"></script></body></html>
